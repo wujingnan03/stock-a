@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-28T00:23:02",
+  "source": "tushare",
+  "adjust": "qfq",
+  "update_end_date": "2026-06-26",
+  "summary": {
+    "total": 5530,
+    "attempted": 5530,
+    "stored": 5530,
+    "failed": 0,
+    "empty": 0,
+    "blocked": 0,
+    "skipped": 52,
+    "warned": 1746,
+    "full_refetch": 0,
+    "unverified": 1,
+    "failed_ratio": 0.0,
+    "suggest_change_source": false
+  },
+  "concept": {
+    "saved": true,
+    "date": "2026-06-26",
+    "rows": 393,
+    "error": null
+  },
+  "failures": [],
+  "empty_codes": [],
+  "refetch": [],
+  "unverified_codes": [
+    "002898"
+  ],
+  "quality_report": "/Users/wujingnan/Documents/stock_analysis/data/quality/quality_report.json",
+  "quality_report_html": "/Users/wujingnan/Documents/stock_analysis/data/quality/quality_report.html"
+}

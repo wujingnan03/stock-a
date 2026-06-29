@@ -1,0 +1,11 @@
+# A股箱体突破选股系统 依赖
+# 安装：python -m pip install -r requirements.txt
+
+tushare>=1.4.0       # 默认数据源：行情/复权因子/概念/成分股/停牌/基本面（token 配在 config/secrets.yaml）
+akshare>=1.18.0      # 可选数据源：A股行情、交易日历（sina/腾讯，由 data.source 选择）
+pandas>=2.0.0        # 数据处理
+numpy>=1.24.0        # 数值计算
+pyarrow>=14.0.0      # Parquet 读写
+plotly>=5.18.0       # K线交互图与HTML报告
+PyYAML>=6.0          # 读取 config/settings.yaml
+pytest>=7.4.0        # 测试

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 数据与产物（体积大、可重新生成，不入库）
+data/raw/
+data/processed/
+data/quality/
+reports/
+
+# 保留目录结构占位
+!**/.gitkeep
+
+# 敏感凭据（不入库；复制 config/secrets.example.yaml 为 config/secrets.yaml 后填写）
+config/secrets.yaml
+
+# 系统
+.DS_Store

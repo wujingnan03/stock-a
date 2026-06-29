@@ -1,0 +1,63 @@
+# A股箱体突破选股系统 配置
+# 所有阈值集中在此，避免散落到代码中。后续阶段会逐步使用这些字段。
+
+# 数据源配置
+data:
+  # 行情数据源：由你配置，系统只用这一个，取不到不会自动换源（换源请改这里）
+  # 可选值：tushare(pro.daily+adj_factor/pro_bar) | sina(akshare stock_zh_a_daily) | tencent(akshare stock_zh_a_hist_tx)
+  source: tushare
+  adjust: qfq                # 复权口径：前复权
+  concept_source: tushare    # 概念列表/涨跌幅/成分股：ths_index / ths_daily / ths_member
+  # Tushare token：填在 config/secrets.yaml 的 data.tushare_token（该文件已 gitignore，不入库）
+  # 只从 secrets.yaml 读取，不从环境变量读取。
+  request_sleep: 0.3         # 单次请求间隔秒，规避限频
+  max_retries: 3             # 单接口最大重试次数
+
+# 本地存储路径（相对项目根目录）
+paths:
+  raw_daily: data/raw/daily
+  raw_concepts: data/raw/concepts
+  concept_rankings: data/raw/concepts/rankings
+  quality: data/quality
+  signals: data/processed/signals
+  runs: data/processed/runs
+  reports: reports/latest
+  snapshot: data/data_snapshot.json   # 每次 update 的数据快照（D6）
+
+# 策略默认参数（一期 box_breakout）
+strategy:
+  box_breakout:
+    # 均线金叉（F1）
+    ma_windows: [5, 10, 20]
+    cross_window: 5          # 金叉与突破的最大间隔交易日
+
+    # 箱体前下跌趋势（F2）
+    downtrend_lookback: 60   # 箱体前观察的交易日数
+    downtrend_min_drop: 0.15 # 阶段最小跌幅（15%）
+
+    # 箱体与颈线（F3）
+    swing_k: 3               # 摆动高低点：左右各 k 根K线
+    neckline_tolerance: 0.03 # 同水平聚类的价格容差（3%）
+    min_touches: 2           # 有效颈线最少触碰点数
+    box_min_days: 30         # 箱体最短持续交易日
+    box_max_days: 60         # 箱体最长持续交易日
+    box_min_height_pct: 0.03 # 上下颈线最小间距（过窄=贴线噪声，过滤）
+    box_max_height_pct: 0.30 # 上下颈线最大间距（过宽≠横盘箱体，过滤）
+
+    # 收盘突破（F3）
+    breakout_buffer: 0.0     # 突破缓冲，0~0.03 可配
+
+    # 热点题材（F4）
+    theme_top_n: 5           # 概念涨幅榜前 N
+    theme_consecutive_days: 3 # 连续在榜天数
+
+# 数据质量阈值（D5）
+quality:
+  max_daily_change: 0.22     # 单日涨跌幅绝对值告警阈值（容纳20%+误差）
+  min_history_days: 80       # 进入策略所需最少历史交易日
+
+# 数据更新（D6）
+update:
+  full_history_start: "20200101"  # 首次全量起始日
+  refetch_window_days: 10          # 已有股票每次额外重拉的最近交易日数（吸收前复权漂移）
+  max_fail_ratio: 0.3              # 单批失败率超过此值，汇总醒目提示“建议更换 data.source”
